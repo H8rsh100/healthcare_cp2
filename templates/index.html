@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Healthcare Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="glass-panel">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="ri-heart-pulse-fill"></i>
+                    <h1>HealthSync <span>Analytics</span></h1>
+                </div>
+                <div class="search-bar">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="searchInput" placeholder="Search doctor notes (e.g. fever)..." onkeypress="handleSearch(event)">
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <button class="btn-primary" onclick="openModal('vitalsModal')"><i class="ri-add-line"></i> Record Vitals</button>
+                    <div class="user-profile" title="Admin User">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin">
+                        <span class="status-indicator"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Alert Summary Widget -->
+            <section class="widget glass-panel alert-widget span-2">
+                <div class="widget-header">
+                    <h2><i class="ri-alarm-warning-line"></i> Critical Alerts Summary</h2>
+                    <button class="refresh-btn" onclick="fetchAlertSummary()"><i class="ri-refresh-line"></i></button>
+                </div>
+                <div class="widget-content" id="alert-summary-content">
+                    <div class="loader"></div>
+                </div>
+            </section>
+
+            <!-- Avg Vitals Widget -->
+            <section class="widget glass-panel span-2">
+                <div class="widget-header">
+                    <h2><i class="ri-heart-rate-line"></i> 24h Average Vitals</h2>
+                    <button class="refresh-btn" onclick="fetchAvgVitals()"><i class="ri-refresh-line"></i></button>
+                </div>
+                <div class="widget-content" id="avg-vitals-content">
+                    <div class="loader"></div>
+                </div>
+            </section>
+
+            <!-- Top Diagnoses Widget -->
+            <section class="widget glass-panel">
+                <div class="widget-header">
+                    <h2><i class="ri-stethoscope-line"></i> Top Diagnoses</h2>
+                    <button class="refresh-btn" onclick="fetchTopDiagnoses()"><i class="ri-refresh-line"></i></button>
+                </div>
+                <div class="widget-content" id="top-diagnoses-content">
+                    <div class="loader"></div>
+                </div>
+            </section>
+
+            <!-- Doctor Workload Widget -->
+            <section class="widget glass-panel">
+                <div class="widget-header">
+                    <h2><i class="ri-user-star-line"></i> Doctor Workload</h2>
+                    <button class="refresh-btn" onclick="fetchDoctorWorkload()"><i class="ri-refresh-line"></i></button>
+                </div>
+                <div class="widget-content" id="doctor-workload-content">
+                    <div class="loader"></div>
+                </div>
+            </section>
+            
+            <!-- Live Audit Trail Widget -->
+            <section class="widget glass-panel span-2" style="grid-column: span 4;">
+                <div class="widget-header">
+                    <h2><i class="ri-history-line"></i> Live System Activity (Audit Trail)</h2>
+                    <button class="refresh-btn" onclick="fetchAuditLogs()"><i class="ri-refresh-line"></i></button>
+                </div>
+                <div class="widget-content" id="audit-logs-content" style="max-height: 250px; overflow-y: auto; display: block;">
+                    <div class="loader"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals for User Input -->
+    <div id="searchModal" class="modal-backdrop">
+        <div class="modal glass-panel" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Search Results</h2>
+                <button class="close-btn" onclick="closeModal('searchModal')"><i class="ri-close-line"></i></button>
+            </div>
+            <div id="search-results-content" style="max-height: 60vh; overflow-y: auto;">
+                <!-- Results will appear here -->
+            </div>
+        </div>
+    </div>
+    <div id="vitalsModal" class="modal-backdrop">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <h2>Record Patient Vitals</h2>
+                <button class="close-btn" onclick="closeModal('vitalsModal')"><i class="ri-close-line"></i></button>
+            </div>
+            <form id="vitalsForm" onsubmit="submitVitals(event)">
+                <div class="form-group">
+                    <label>Patient ID</label>
+                    <input type="text" id="patient_id" required placeholder="e.g. P004">
+                </div>
+                <div class="form-group">
+                    <label>Recorded By (Doctor/Nurse ID)</label>
+                    <input type="text" id="recorded_by" required placeholder="e.g. N103">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Heart Rate (bpm)</label>
+                        <input type="number" id="heart_rate" required placeholder="72">
+                    </div>
+                    <div class="form-group">
+                        <label>SpO2 (%)</label>
+                        <input type="number" id="spo2" required placeholder="98">
+                    </div>
+                    <div class="form-group">
+                        <label>Systolic BP</label>
+                        <input type="number" id="sys_bp" required placeholder="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Diastolic BP</label>
+                        <input type="number" id="dia_bp" required placeholder="80">
+                    </div>
+                    <div class="form-group span-2">
+                        <label>Temperature (°F)</label>
+                        <input type="number" step="0.1" id="temperature" required placeholder="98.6">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-2">Save Vitals</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JS -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
