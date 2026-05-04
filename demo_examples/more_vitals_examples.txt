@@ -1,0 +1,84 @@
+Example 1: Perfectly Healthy Patient (Lowers overall alert rate)
+-----------------------------------------------------------
+Patient ID: P-101 (Routine Checkup)
+Recorded By: N-205 (Nurse Joy)
+Heart Rate (bpm): 72
+SpO2 (%): 99
+Systolic BP: 118
+Diastolic BP: 78
+Temperature (°F): 98.4
+
+Example 2: Mild Hypertension (Barely triggers alert)
+-----------------------------------------------------------
+Patient ID: P-202 (Observation Case)
+Recorded By: D-005 (Dr. Patel)
+Heart Rate (bpm): 85
+SpO2 (%): 97
+Systolic BP: 145 (Slightly high)
+Diastolic BP: 92 (Slightly high)
+Temperature (°F): 98.6
+
+Example 3: Hypothermia & Low Heart Rate (Triggers alert)
+-----------------------------------------------------------
+Patient ID: P-303 (Post-Surgery Recovery)
+Recorded By: N-110 (Nurse Carter)
+Heart Rate (bpm): 55 (Too low)
+SpO2 (%): 96
+Systolic BP: 100
+Diastolic BP: 65
+Temperature (°F): 95.5 (Low body temp)
+
+Example 4: Severe Respiratory Distress (Triggers alert)
+-----------------------------------------------------------
+Patient ID: P-404 (ICU Patient)
+Recorded By: D-002 (Dr. Gregory)
+Heart Rate (bpm): 120
+SpO2 (%): 88 (Critical oxygen)
+Systolic BP: 155
+Diastolic BP: 100
+Temperature (°F): 101.2
+
+Example 5: Diabetic with Elevated BP (Triggers alert)
+-----------------------------------------------------------
+Patient ID: P-505 (Diabetes Management)
+Recorded By: D-008 (Dr. Sharma)
+Heart Rate (bpm): 92
+SpO2 (%): 96
+Systolic BP: 158 (High)
+Diastolic BP: 98 (High)
+Temperature (°F): 99.1
+Alert: TRUE (BP critical)
+
+Example 7: High Fever & Tachycardia (Triggers alert)
+-----------------------------------------------------------
+Patient ID: P-707 (Infection / Sepsis Risk)
+Recorded By: D-014 (Dr. Mehta)
+Heart Rate (bpm): 118 (Too high)
+SpO2 (%): 94
+Systolic BP: 135
+Diastolic BP: 88
+Temperature (°F): 104.3 (High fever)
+Alert: TRUE (HR + Temp critical)
+
+Example 8: Post-Cardiac Event Recovery (Triggers alert)
+-----------------------------------------------------------
+Patient ID: P-808 (Cardiac Ward)
+Recorded By: N-412 (Nurse Reyes)
+Heart Rate (bpm): 48 (Dangerously low)
+SpO2 (%): 93 (Below normal)
+Systolic BP: 90 (Low — hypotension)
+Diastolic BP: 60
+Temperature (°F): 97.1 (Slightly low)
+Alert: TRUE (HR + SpO2 + BP all concerning)
+
+Example 9: Mild Anemia (Borderline — no alert)
+-----------------------------------------------------------
+Patient ID: P-909 (Outpatient Checkup)
+Recorded By: D-021 (Dr. Kulkarni)
+Heart Rate (bpm): 78
+SpO2 (%): 97
+Systolic BP: 112
+Diastolic BP: 74
+Temperature (°F): 98.8
+Alert: FALSE (All within range, mild anemia noted separately)
+
